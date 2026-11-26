@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { apiClient } from '../../../api/axios';
 import { useAuthStore } from '../store/useAuthStore';
-import { useCartStore } from '../../cart/store/useCartStore';
+// import { useCartStore } from '../../cart/store/useCartStore';
 import type { User } from '../../../types/auth';
 
 export const useAuthInit = () => {
@@ -22,7 +22,6 @@ export const useAuthInit = () => {
   useEffect(() => {
     if (data?.user) {
       setAuth(data.user);
-      useCartStore.getState().fetchServerCart();
     } else if (error) {
       useAuthStore.getState().setLoading(false);
       clearAuth();

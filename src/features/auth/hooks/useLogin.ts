@@ -1,8 +1,8 @@
-import { useMutation, useQueryClient } from '@tanstack/react-query'; // 👈 1. استيراد useQueryClient
+import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { AxiosError } from 'axios';
 import { apiClient } from '../../../api/axios';
 import { useAuthStore } from '../store/useAuthStore';
-import { useCartStore } from '../../cart/store/useCartStore';
+import { mergeCartOnLogin } from '../../cart/hooks/useCart';
 import type { LoginFormData } from '../schemas/login.schema';
 import type { User } from '../../../types/auth';
 import type { ApiErrorResponse } from '../utils/handleFormErrors';
@@ -33,8 +33,8 @@ export const useLogin = () => {
       setAuth(data.user);
 
       await queryClient.invalidateQueries({ queryKey: ['auth-me'] });
-      
-      await useCartStore.getState().mergeCartOnLogin();
+
+      await mergeCartOnLogin(queryClient, data.user.id);
     },
   });
 };

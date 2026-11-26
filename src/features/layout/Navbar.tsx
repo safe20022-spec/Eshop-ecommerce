@@ -7,6 +7,7 @@ import { useCartStore } from '../../features/cart/store/useCartStore';
 import { useAuthStore } from '../auth/store/useAuthStore';
 import { useAuthInit } from '../auth/hooks/useAuthInit';
 import { NavbarSkeleton } from './NavbarSkeleton';
+import { useCart } from '../cart/hooks/useCart';
 
 export const Navbar: React.FC = () => {
   const { isDarkMode, toggleTheme } = useThemeStore();
@@ -19,7 +20,7 @@ export const Navbar: React.FC = () => {
   const { isInitializing } = useAuthInit();
 
   // Cart Store Selectors
-  const totalItems = useCartStore((state) => state.getTotalItems());
+  const {totalItems} = useCart();
   const toggleCart = useCartStore((state) => state.toggleCart);
 
   const navLinkClass = ({ isActive }: { isActive: boolean }) =>

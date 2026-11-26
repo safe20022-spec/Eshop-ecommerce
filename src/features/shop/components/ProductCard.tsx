@@ -3,7 +3,7 @@ import { ShoppingCart, Star } from 'lucide-react';
 import { motion } from 'framer-motion';
 import type { Product } from '../data/mockProducts';
 import { useNavigate } from 'react-router-dom';
-import { useCartStore } from '../../cart/store/useCartStore';
+import { useCart } from '../../cart/hooks/useCart';
 
 interface ProductCardProps {
   product: Product;
@@ -11,12 +11,15 @@ interface ProductCardProps {
 
 export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
   const navigate = useNavigate();
-  const addItem = useCartStore((state) => state.addItem);
-  const handleAddToCart = () => {
-    addItem(product)
+  const { addItem, isAdding } = useCart();
+
+  const handleAddToCart = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    addItem(product, 1);
   };
+
   return (
-    <motion.div 
+    <motion.div
       layout
       initial={{ opacity: 0, y: 15 }}
       animate={{ opacity: 1, y: 0 }}
@@ -31,16 +34,15 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
               New
             </span>
           )}
-          <img 
-            src={product.imgUrl} 
-            alt={product.title} 
-            className="h-36 sm:h-44 object-contain transform group-hover:scale-110 transition-transform duration-500" 
+          <img
+            src={product.imgUrl}
+            alt={product.title}
+            className="h-36 sm:h-44 object-contain transform group-hover:scale-110 transition-transform duration-500"
           />
         </div>
 
         <div className="flex items-center gap-1 text-amber-400 mb-2">
           <Star size={14} className="fill-amber-400" />
-          {/* <span className="text-xs font-bold text-gray-700 dark:text-gray-300">{product.rating}</span> */}
         </div>
 
         <h3 className="font-bold text-gray-900 dark:text-white text-base sm:text-lg mb-1 line-clamp-1 group-hover:text-red-600 transition-colors">
@@ -49,8 +51,10 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
         <p className="text-red-600 font-extrabold text-lg sm:text-xl">${product.price}</p>
       </div>
 
-      <button 
-        className="mt-5 w-full bg-gray-900 dark:bg-white text-white dark:text-gray-900 hover:bg-red-600 dark:hover:bg-red-600 dark:hover:text-white py-3 rounded-2xl text-xs sm:text-sm font-bold transition-all duration-300 flex items-center justify-center gap-2 cursor-pointer shadow-sm active:scale-98"
+      <button
+        type="button"
+        disabled={isAdding}
+        className="mt-5 w-full bg-gray-900 dark:bg-white text-white dark:text-gray-900 hover:bg-red-600 dark:hover:bg-red-600 dark:hover:text-white py-3 rounded-2xl text-xs sm:text-sm font-bold transition-all duration-300 flex items-center justify-center gap-2 cursor-pointer shadow-sm active:scale-98 disabled:opacity-60"
         onClick={handleAddToCart}
       >
         <ShoppingCart size={16} />

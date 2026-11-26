@@ -1,8 +1,8 @@
 import { create } from 'zustand';
 import type { User } from '../../../types/auth';
 import { apiClient } from '../../../api/axios';
-import { useCartStore } from '../../cart/store/useCartStore';
 import { queryClient } from '../../../queryClient';
+import { resetCartOnLogout } from '../../cart/hooks/useCart';
 interface AuthState {
   user: User | null;
   isAuthenticated: boolean;
@@ -33,8 +33,7 @@ export const useAuthStore = create<AuthState>((set) => ({
       console.error('Logout error:', error);
     } finally {
       
-      useCartStore.getState().clearCart(false);
-      
+      resetCartOnLogout(queryClient);      
       queryClient.clear(); 
 
       set({
