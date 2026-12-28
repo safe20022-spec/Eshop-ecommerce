@@ -1,4 +1,4 @@
-import headphoneImg from '../../../assets/images/headphone.png';
+import headphoneImg from '../../../assets/images/headphone.avif';
 
 export interface BannerData {
   discount: string;

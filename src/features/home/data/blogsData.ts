@@ -1,6 +1,6 @@
-import blog1Img from '../../../assets/images/blog-1.jpg';
-import blog2Img from '../../../assets/images/blog-2.jpg';
-import blog3Img from '../../../assets/images/blog-3.jpg';
+import blog1Img from '../../../assets/images/blog-1.avif';
+import blog2Img from '../../../assets/images/blog-2.avif';
+import blog3Img from '../../../assets/images/blog-3.avif';
 
 export interface BlogPost {
   id: string;

@@ -1,6 +1,6 @@
-import slide_image_1 from '../../../assets/images/headphone.png';
-import slide_image_2 from '../../../assets/images/vr.png';
-import slide_image_3 from '../../../assets/images/macbook.png';
+import slide_image_1 from '../../../assets/images/headphone.avif';
+import slide_image_2 from '../../../assets/images/vr.avif';
+import slide_image_3 from '../../../assets/images/macbook.avif';
 
 export interface SlideData {
   id: string;

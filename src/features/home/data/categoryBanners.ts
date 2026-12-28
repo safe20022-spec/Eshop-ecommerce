@@ -1,9 +1,9 @@
-import macbook from '../../../assets/images/macbook.png';
-import earphone from '../../../assets/images/earphone.png';
-import gadget from '../../../assets/images/watch.png';
-import console from '../../../assets/images/gaming.png';
-import oculus from '../../../assets/images/vr.png';
-import speaker from '../../../assets/images/speaker.png';
+import macbook from '../../../assets/images/macbook.avif';
+import earphone from '../../../assets/images/earphone.avif';
+import gadget from '../../../assets/images/watch.avif';
+import console from '../../../assets/images/gaming.avif';
+import oculus from '../../../assets/images/vr.avif';
+import speaker from '../../../assets/images/speaker.avif';
 export interface CategoryBanner {
   id: string;
   slug?: string;

@@ -1,7 +1,7 @@
-import watchImg from '../../../assets/images/watch.png';
-import earphoneImg from '../../../assets/images/earphone.png';
-import macbookImg from '../../../assets/images/macbook.png';
-import gamingImg from '../../../assets/images/gaming.png';
+import watchImg from '../../../assets/images/watch.avif';
+import earphoneImg from '../../../assets/images/earphone.avif';
+import macbookImg from '../../../assets/images/macbook.avif';
+import gamingImg from '../../../assets/images/gaming.avif';
 
 export interface FeaturedProduct {
   id: string;

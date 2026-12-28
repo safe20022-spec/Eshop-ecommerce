@@ -125,7 +125,7 @@ export const HeroSlider: React.FC = () => {
             {/* Image Side */}
             <div className="relative z-10 flex justify-center items-center w-full md:w-1/2 min-h-[200px] sm:min-h-[280px]">
               <motion.img
-                initial={{ opacity: 0, scale: 0.85 }}
+                initial={currentIndex === 0 ? false : {opacity: 0, scale: 0.85}}
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ delay: 0.12, type: 'spring', stiffness: 140, damping: 18 }}
                 src={currentSlide.imgUrl}
