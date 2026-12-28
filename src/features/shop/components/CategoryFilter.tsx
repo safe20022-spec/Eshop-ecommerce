@@ -21,19 +21,19 @@ export const CategoryFilter: React.FC<CategoryFilterProps> = ({
         </div>
 
         <div className="flex flex-col space-y-2">
-          {categories.map((catId) => {
-            const isActive = selectedCategory.toLowerCase() === catId.toLowerCase();
+          {categories.map((cat) => {
+            const isActive = selectedCategory.toLowerCase() === cat.toLowerCase();
             return (
               <button
-                key={catId}
-                onClick={() => onSelectCategory(catId)}
+                key={cat}
+                onClick={() => onSelectCategory(cat)}
                 className={`text-left px-4 py-2.5 rounded-2xl text-sm font-semibold transition-all cursor-pointer ${
                   isActive
                     ? 'bg-red-600 text-white shadow-md'
                     : 'text-gray-600 dark:text-gray-300 hover:bg-gray-200/50 dark:hover:bg-gray-700/50'
                 }`}
               >
-                {catId === 'all' ? 'All Products' : catId}
+                {cat === 'all' ? 'All Products' : cat}
               </button>
             );
           })}

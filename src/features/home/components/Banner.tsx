@@ -12,7 +12,7 @@ export const Banner: React.FC = () => {
   }
 
   const handleBannerClick = () => {
-    navigate('/shop?filter=sale');
+    navigate('/shop?category=Earphone');
   };
 
   return (
@@ -44,6 +44,8 @@ export const Banner: React.FC = () => {
               src={data.image}
               alt={data.productName}
               loading="lazy"
+              width={data.imageWidth}
+              height={data.imageHeight}
               className="w-auto max-h-[260px] sm:max-h-[340px] md:max-h-[420px] md:absolute md:-top-20 object-contain drop-shadow-[0_25px_25px_rgba(0,0,0,0.5)] pointer-events-none"
             />
           </div>
@@ -65,6 +67,7 @@ export const Banner: React.FC = () => {
               whileTap={{ scale: 0.95 }}
               onClick={handleBannerClick}
               aria-label={data.buttonText}
+              type='button'
               className="mt-2 bg-white text-red-600 hover:bg-gray-100 font-bold text-sm px-8 py-3 rounded-full shadow-lg transition-colors cursor-pointer"
             >
               {data.buttonText}

@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { ShoppingCart, Heart } from 'lucide-react';
 import { motion } from 'framer-motion';
 import type { Product } from '../../shop/data/mockProducts';
-import { useCartStore } from '../../cart/store/useCartStore';
+import { useCart } from '../../cart/hooks/useCart';
 import { useNavigate } from 'react-router-dom';
 
 interface ProductCardProps {
@@ -17,7 +17,7 @@ export const FeaturedProductCard: React.FC<ProductCardProps> = ({
 }) => {
   const navigate = useNavigate();
   const [isWishlisted, setIsWishlisted] = useState(false);
-  const addToCart = useCartStore((state) => state.addItem);
+  const {addItem} = useCart();
 
   const handleWishlistClick = (e: React.MouseEvent) => {
     e.stopPropagation(); 
@@ -39,12 +39,13 @@ export const FeaturedProductCard: React.FC<ProductCardProps> = ({
         <div>
           {product.isNew && (
             <span className="bg-emerald-500 text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider shadow-sm">
-              New yyyy
+              New
             </span>
           )}
         </div>
 
         <button 
+          type='button'
           onClick={handleWishlistClick}
           aria-label="Add to Wishlist"
           className={`w-9 h-9 rounded-full flex items-center justify-center shadow-sm transition-colors cursor-pointer ${
@@ -63,6 +64,8 @@ export const FeaturedProductCard: React.FC<ProductCardProps> = ({
           src={product.imgUrl}
           alt={product.title}
           loading="lazy"
+          width={product.imageWidth}
+          height={product.imageheight}
           className="max-h-full w-auto object-contain transition-transform duration-500 group-hover:scale-110 drop-shadow-md"
         />
       </div>
@@ -88,10 +91,11 @@ export const FeaturedProductCard: React.FC<ProductCardProps> = ({
           </div>
 
           <motion.button
+            type='button'
             whileTap={{ scale: 0.9 }}
             onClick={(e) => {
               e.stopPropagation();
-              addToCart(product);
+              addItem(product);
             }}
             aria-label="Add to Cart"
             className="bg-red-600 hover:bg-red-700 text-white p-3 rounded-2xl shadow-md hover:shadow-red-500/30 transition-all cursor-pointer"

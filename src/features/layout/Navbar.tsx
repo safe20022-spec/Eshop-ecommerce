@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
-import { Search, ShoppingCart, ChevronDown, Sun, Moon, Menu, X, User as UserIcon, LogOut } from 'lucide-react';
+import { ShoppingCart, ChevronDown, Sun, Moon, Menu, X, User as UserIcon, LogOut } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useThemeStore } from '../../store/useThemeStore';
 import { useCartStore } from '../../features/cart/store/useCartStore';
@@ -20,7 +20,7 @@ export const Navbar: React.FC = () => {
   const { isInitializing } = useAuthInit();
 
   // Cart Store Selectors
-  const {totalItems} = useCart();
+  const { totalItems } = useCart();
   const toggleCart = useCartStore((state) => state.toggleCart);
 
   const navLinkClass = ({ isActive }: { isActive: boolean }) =>
@@ -41,12 +41,15 @@ export const Navbar: React.FC = () => {
 
         {/* Mobile Menu Button & Logo */}
         <div className="flex items-center gap-3">
-          <button 
+          <button
+            type="button"
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+            aria-label={isMobileMenuOpen ? 'Close Mobile Menu' : 'Open Mobile Menu'}
+            aria-expanded={isMobileMenuOpen}
+            aria-controls="mobile-nav-drawer"
             className="md:hidden text-gray-700 dark:text-gray-200 hover:text-red-600 dark:hover:text-red-500 transition-colors p-1 cursor-pointer"
-            aria-label="Toggle Mobile Menu"
           >
-            {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
+            {isMobileMenuOpen ? <X size={24} aria-hidden="true" /> : <Menu size={24} aria-hidden="true" />}
           </button>
 
           <Link to="/" className="text-xl sm:text-2xl font-black tracking-wider text-red-600">
@@ -55,37 +58,36 @@ export const Navbar: React.FC = () => {
         </div>
 
         {/* Desktop Navigation Links */}
-        <nav className="hidden md:flex items-center space-x-6 lg:space-x-8 font-medium text-gray-700 dark:text-gray-200">
+        <nav
+          aria-label="Primary Navigation"
+          className="hidden md:flex items-center space-x-6 lg:space-x-8 font-medium text-gray-700 dark:text-gray-200"
+        >
           <NavLink to="/" className={navLinkClass}>Home</NavLink>
           <NavLink to="/shop" className={navLinkClass}>Shop</NavLink>
           <Link to="#" className="hover:text-red-600 dark:hover:text-red-500 transition-colors">About</Link>
           <Link to="#" className="hover:text-red-600 dark:hover:text-red-500 transition-colors">Blogs</Link>
-          <div className="relative group cursor-pointer flex items-center gap-1 hover:text-red-600 dark:hover:text-red-500 transition-colors">
+          <div className="relative group flex items-center gap-1 hover:text-red-600 dark:hover:text-red-500 transition-colors">
             <span>Quick Links</span>
-            <ChevronDown size={16} />
+            <ChevronDown size={16} aria-hidden="true" />
           </div>
         </nav>
 
         {/* Right Side Actions */}
         <div className="flex items-center space-x-3 sm:space-x-5">
-          <button 
-            aria-label="Search"
-            className="text-gray-700 dark:text-gray-200 hover:text-red-600 dark:hover:text-red-500 transition-colors p-1 cursor-pointer"
-          >
-            <Search size={20} />
-          </button>
 
-          <button 
+          <button
+            type="button"
             onClick={toggleCart}
-            aria-label="Shopping Cart"
+            aria-label={totalItems > 0 ? `Shopping Cart, ${totalItems} items` : 'Shopping Cart'}
             className="relative text-gray-700 dark:text-gray-200 hover:text-red-600 dark:hover:text-red-500 transition-colors p-1 cursor-pointer"
           >
-            <ShoppingCart size={22} />
+            <ShoppingCart size={22} aria-hidden="true" />
             {totalItems > 0 && (
-              <motion.span 
+              <motion.span
                 initial={{ scale: 0 }}
                 animate={{ scale: 1 }}
-                key={totalItems} 
+                key={totalItems}
+                aria-hidden="true"
                 className="absolute -top-1 -right-2 bg-red-600 text-white text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center"
               >
                 {totalItems > 99 ? '99+' : totalItems}
@@ -95,8 +97,10 @@ export const Navbar: React.FC = () => {
 
           {/* Toggle Theme Button */}
           <button
+            type="button"
             onClick={toggleTheme}
             aria-label="Toggle Theme"
+            aria-pressed={isDarkMode}
             className={`relative w-12 sm:w-14 h-6 sm:h-7 flex items-center rounded-full p-1 cursor-pointer transition-colors duration-300 ${
               isDarkMode ? 'bg-slate-700' : 'bg-amber-100'
             }`}
@@ -109,7 +113,7 @@ export const Navbar: React.FC = () => {
               transition={{ type: 'spring', stiffness: 500, damping: 30 }}
               style={{ marginLeft: isDarkMode ? 'auto' : '0' }}
             >
-              {isDarkMode ? <Moon size={10} /> : <Sun size={10} />}
+              {isDarkMode ? <Moon size={10} aria-hidden="true" /> : <Sun size={10} aria-hidden="true" />}
             </motion.div>
           </button>
 
@@ -120,7 +124,10 @@ export const Navbar: React.FC = () => {
             ) : isAuthenticated ? (
               <div className="flex items-center gap-3">
                 <div className="flex items-center gap-2">
-                  <div className="w-8 h-8 rounded-full bg-red-100 dark:bg-red-950 text-red-600 dark:text-red-400 flex items-center justify-center font-bold text-sm border border-red-200 dark:border-red-900">
+                  <div
+                    aria-hidden="true"
+                    className="w-8 h-8 rounded-full bg-red-100 dark:bg-red-950 text-red-600 dark:text-red-400 flex items-center justify-center font-bold text-sm border border-red-200 dark:border-red-900"
+                  >
                     {user?.name?.[0]?.toUpperCase() || <UserIcon size={16} />}
                   </div>
                   <span className="text-sm font-semibold text-gray-700 dark:text-gray-200 max-w-[100px] truncate">
@@ -128,11 +135,13 @@ export const Navbar: React.FC = () => {
                   </span>
                 </div>
                 <button
+                  type="button"
                   onClick={handleLogout}
                   title="Logout"
+                  aria-label="Logout"
                   className="text-gray-500 hover:text-red-600 dark:text-gray-400 dark:hover:text-red-500 transition-colors p-1.5 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 cursor-pointer"
                 >
-                  <LogOut size={18} />
+                  <LogOut size={18} aria-hidden="true" />
                 </button>
               </div>
             ) : (
@@ -151,6 +160,8 @@ export const Navbar: React.FC = () => {
       <AnimatePresence>
         {isMobileMenuOpen && (
           <motion.nav
+            id="mobile-nav-drawer"
+            aria-label="Mobile Navigation"
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
@@ -163,7 +174,7 @@ export const Navbar: React.FC = () => {
               <Link to="#" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-red-600 dark:hover:text-red-500 transition-colors py-1">About</Link>
               <Link to="#" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-red-600 dark:hover:text-red-500 transition-colors py-1">Blogs</Link>
               <Link to="#" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-red-600 dark:hover:text-red-500 transition-colors py-1">Quick Links</Link>
-              
+
               {/* Mobile Auth Options */}
               <div className="pt-3 border-t border-gray-100 dark:border-gray-800 sm:hidden">
                 {isInitializing ? (
@@ -174,7 +185,10 @@ export const Navbar: React.FC = () => {
                 ) : isAuthenticated ? (
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2">
-                      <div className="w-8 h-8 rounded-full bg-red-100 dark:bg-red-950 text-red-600 dark:text-red-400 flex items-center justify-center font-bold text-sm">
+                      <div
+                        aria-hidden="true"
+                        className="w-8 h-8 rounded-full bg-red-100 dark:bg-red-950 text-red-600 dark:text-red-400 flex items-center justify-center font-bold text-sm"
+                      >
                         {user?.name?.[0]?.toUpperCase() || <UserIcon size={16} />}
                       </div>
                       <span className="text-sm font-semibold text-gray-700 dark:text-gray-200">
@@ -182,10 +196,12 @@ export const Navbar: React.FC = () => {
                       </span>
                     </div>
                     <button
+                      type="button"
                       onClick={handleLogout}
-                      className="flex items-center gap-1 text-xs font-bold text-red-600 dark:text-red-500 bg-red-50 dark:bg-red-950/50 px-3 py-1.5 rounded-md"
+                      aria-label="Logout"
+                      className="flex items-center gap-1 text-xs font-bold text-red-600 dark:text-red-500 bg-red-50 dark:bg-red-950/50 px-3 py-1.5 rounded-md cursor-pointer"
                     >
-                      <LogOut size={14} />
+                      <LogOut size={14} aria-hidden="true" />
                       <span>Logout</span>
                     </button>
                   </div>

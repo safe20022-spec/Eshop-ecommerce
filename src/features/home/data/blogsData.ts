@@ -9,6 +9,8 @@ export interface BlogPost {
   publishedAt: string;
   author: string;
   image: string;
+  imageWidth: number;
+  imageHeight: number;
 }
 
 export const RECENT_NEWS_DATA: BlogPost[] = [
@@ -19,6 +21,8 @@ export const RECENT_NEWS_DATA: BlogPost[] = [
     publishedAt: 'Jan 20, 2024',
     author: 'Dilshad',
     image: blog1Img,
+    imageWidth: 564,
+    imageHeight: 376,
   },
   {
     id: 'b2',
@@ -27,6 +31,8 @@ export const RECENT_NEWS_DATA: BlogPost[] = [
     publishedAt: 'Jan 20, 2024',
     author: 'Satya',
     image: blog2Img,
+    imageWidth: 563,
+    imageHeight: 254,
   },
   {
     id: 'b3',
@@ -35,5 +41,7 @@ export const RECENT_NEWS_DATA: BlogPost[] = [
     publishedAt: 'Jan 20, 2024',
     author: 'Sabir',
     image: blog3Img,
+    imageWidth: 563,
+    imageHeight: 375,
   },
 ];

@@ -21,7 +21,7 @@ const writeGuestCart = (items: CartItem[]) => {
   try {
     localStorage.setItem(GUEST_CART_KEY, JSON.stringify(items));
   } catch {
-    // تجاهل أخطاء التخزين
+    
   }
 };
 
@@ -55,7 +55,7 @@ export const mergeCartOnLogin = async (queryClient: QueryClient, userId: string 
   }
 };
 
-// 2. دالة مستقلة لتصفير السلة عند تسجيل الخروج (تُستدعى في useLogout)
+
 export const resetCartOnLogout = (queryClient: QueryClient) => {
   queryClient.removeQueries({ queryKey: ['cart'] });
   writeGuestCart([]);
@@ -67,7 +67,7 @@ export const useCart = () => {
   const queryClient = useQueryClient();
   const openCart = useCartStore((state) => state.openCart);
 
-  // قراءة حالة المصادقة ومعرّف المستخدم
+  
   const user = useAuthStore((state) => state.user);
   const isAuthenticated = Boolean(user);
   const userId = user?.id;
@@ -106,7 +106,7 @@ export const useCart = () => {
     queryClient.setQueryData(guestQueryKey, nextItems);
   };
 
-  // --- طفرات السلة السحابية (للمستخدم المسجل) ---
+  
   const addItemMutation = useMutation({
     mutationFn: async ({ product, quantity }: { product: Product; quantity: number }) => {
       const response = await apiClient.post<{ items: CartItem[] }>('/cart/items', {
@@ -225,7 +225,7 @@ export const useCart = () => {
     },
   });
 
-  // --- الدوال العامة التي تستدعيها الواجهة ---
+  
 
   const addItem = async (product: Product, quantity = 1) => {
     if (!isAuthenticated) {

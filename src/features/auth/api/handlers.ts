@@ -8,7 +8,7 @@ interface LoginRequestBody {
 }
 
 export const authHandlers = [
-  
+  // Register
   http.post('/api/auth/register', async ({ request }) => {
     const body = (await request.json()) as RegisterFormData;
     const { name, email, password } = body;

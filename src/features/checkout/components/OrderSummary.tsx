@@ -1,12 +1,10 @@
 import React from 'react';
-import { useCartStore } from '../../cart/store/useCartStore';
+// import { useCartStore } from '../../cart/store/useCartStore';
+import { useCart } from '../../cart/hooks/useCart';
 
 export const OrderSummary: React.FC = () => {
-  const { items, getTotalPrice } = useCartStore();
-  const subtotal = getTotalPrice();
-  const shipping = subtotal > 100 || subtotal === 0 ? 0 : 15;
-  const total = subtotal + shipping;
-
+  const { items, totalPrice } = useCart();
+  
   return (
     <div className="bg-gray-50 dark:bg-zinc-900 p-6 rounded-2xl border border-gray-100 dark:border-zinc-800 space-y-6">
       <h3 className="text-xl font-bold text-gray-900 dark:text-white">Order Summary</h3>
@@ -37,15 +35,15 @@ export const OrderSummary: React.FC = () => {
       <div className="border-t border-gray-200 dark:border-zinc-800 pt-4 space-y-2 text-sm">
         <div className="flex justify-between text-gray-600 dark:text-gray-400">
           <span>Subtotal</span>
-          <span>${subtotal.toFixed(2)}</span>
+          <span>${totalPrice.toFixed(2)}</span>
         </div>
         <div className="flex justify-between text-gray-600 dark:text-gray-400">
           <span>Shipping</span>
-          <span>{shipping === 0 ? 'Free' : `$${shipping.toFixed(2)}`}</span>
+          {/* <span>{shipping === 0 ? 'Free' : `$${shipping.toFixed(2)}`}</span> */}
         </div>
         <div className="flex justify-between text-base font-bold text-gray-900 dark:text-white pt-2 border-t border-gray-200 dark:border-zinc-800">
           <span>Total</span>
-          <span>${total.toFixed(2)}</span>
+          <span>${totalPrice.toFixed(2)}</span>
         </div>
       </div>
     </div>

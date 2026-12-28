@@ -1,12 +1,12 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { useCartStore } from '../cart/store/useCartStore';
 import { CheckoutForm } from './components/CheckoutForm';
 import { OrderSummary } from './components/OrderSummary';
 import { useCreateOrder } from './hooks/useCreateOrder';
+import { useCart } from '../cart/hooks/useCart';
 
 export const CheckoutPage: React.FC = () => {
-  const items = useCartStore((state) => state.items);
+  const { items } = useCart();
   const { mutate: createOrder, isPending, error } = useCreateOrder();
 
   if (items.length === 0) {

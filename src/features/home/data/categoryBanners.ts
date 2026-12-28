@@ -6,6 +6,7 @@ import oculus from '../../../assets/images/vr.png';
 import speaker from '../../../assets/images/speaker.png';
 export interface CategoryBanner {
   id: string;
+  slug?: string;
   subtitle: string;
   title: string;
   bgTitle: string;
@@ -16,6 +17,8 @@ export interface CategoryBanner {
   buttonTextColor: string;
   imgUrl: string;
   isWide?: boolean;
+  imgWidth: number;
+  imgHeight: number;
 }
 
 export const CATEGORY_BANNERS: CategoryBanner[] = [
@@ -30,6 +33,8 @@ export const CATEGORY_BANNERS: CategoryBanner[] = [
     buttonBg: 'bg-red-600 hover:bg-red-700',
     buttonTextColor: 'text-white',
     imgUrl: earphone, 
+    imgWidth: 370,
+    imgHeight: 390,
   },
   {
     id: 'Gadget',
@@ -42,6 +47,8 @@ export const CATEGORY_BANNERS: CategoryBanner[] = [
     buttonBg: 'bg-white hover:bg-gray-100',
     buttonTextColor: 'text-amber-500',
     imgUrl: gadget,
+    imgWidth: 414,
+    imgHeight: 276,
   },
   {
     id: 'Laptop',
@@ -55,12 +62,14 @@ export const CATEGORY_BANNERS: CategoryBanner[] = [
     buttonTextColor: 'text-red-600',
     imgUrl: macbook,
     isWide: true, 
+    imgWidth: 474,
+    imgHeight: 474,
   },
   {
     id: 'CONSOLE',
     subtitle: 'Enjoy',
     title: 'With',
-    bgTitle: 'CONSOLE',
+    bgTitle: 'Console',
     buttonText: 'Browse',
     bgColor: 'bg-gray-200 dark:bg-gray-800',
     textColor: 'text-gray-900 dark:text-white',
@@ -68,6 +77,8 @@ export const CATEGORY_BANNERS: CategoryBanner[] = [
     buttonTextColor: 'text-white',
     imgUrl: console,
     isWide: true, 
+    imgWidth: 319,
+    imgHeight: 300,
   },
   {
     id: 'Oculus',
@@ -80,6 +91,8 @@ export const CATEGORY_BANNERS: CategoryBanner[] = [
     buttonBg: 'bg-white hover:bg-gray-100',
     buttonTextColor: 'text-emerald-600',
     imgUrl: oculus,
+    imgWidth: 319,
+    imgHeight: 282,
   },
   {
     id: 'Speakers',
@@ -92,5 +105,7 @@ export const CATEGORY_BANNERS: CategoryBanner[] = [
     buttonBg: 'bg-white hover:bg-gray-100',
     buttonTextColor: 'text-blue-600',
     imgUrl: speaker,
+    imgWidth: 298,
+    imgHeight: 290,
   },
 ];

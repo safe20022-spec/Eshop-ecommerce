@@ -10,6 +10,8 @@ export interface SlideData {
   buttonText: string;
   imgUrl: string;
   category: string;
+  imgWidth: number;
+  imgHeight: number;
 }
 
 export const HERO_SLIDES: SlideData[] = [
@@ -21,6 +23,8 @@ export const HERO_SLIDES: SlideData[] = [
     buttonText: 'Shop By Category',
     imgUrl: slide_image_1,
     category: 'headphone',
+    imgWidth: 500,
+    imgHeight: 500,
   },
   {
     id: 'slide-2',
@@ -30,6 +34,8 @@ export const HERO_SLIDES: SlideData[] = [
     buttonText: 'Shop By Category',
     imgUrl: slide_image_2,
     category: 'vr',
+    imgWidth: 319,
+    imgHeight: 282,
   },
   {
     id: 'slide-3',
@@ -39,5 +45,7 @@ export const HERO_SLIDES: SlideData[] = [
     buttonText: 'Shop By Category',
     imgUrl: slide_image_3,
     category: 'macbook',
+    imgWidth: 474,
+    imgHeight: 474,
   },
 ];

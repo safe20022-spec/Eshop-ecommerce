@@ -6,6 +6,8 @@ export interface Product {
   imgUrl: string;
   isNew?: boolean;
   isFeatured?: boolean;
+  imageWidth?: number,
+  imageheight?: number,
 }
 
 export const mockProducts: Product[] = [

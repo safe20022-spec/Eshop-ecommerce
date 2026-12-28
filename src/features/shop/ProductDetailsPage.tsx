@@ -1,16 +1,16 @@
 import React from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { useProductDetails } from './hooks/useProductDetails';
-import { useCartStore } from '../cart/store/useCartStore';
+import { useCart } from '../cart/hooks/useCart';
 import { ChevronRight, Star, ShoppingBag, ArrowLeft, AlertCircle } from 'lucide-react';
 
 export const ProductDetailsPage: React.FC = () => {
   const { id } = useParams<{ id: string }>();
   const { data: product, isLoading, isError, error } = useProductDetails(id);
-  const addItem = useCartStore((state) => state.addItem);  
+  const {addItem} = useCart();  
   const handleAddToCart = () => {
     if(product){
-      addItem(product);
+      addItem(product, 1);
     } 
   };
 

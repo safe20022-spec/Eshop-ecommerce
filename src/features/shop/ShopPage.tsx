@@ -41,6 +41,7 @@ export const ShopPage: React.FC = () => {
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      {/* Mini Nav */}
       <nav className="flex items-center gap-2 text-xs sm:text-sm text-gray-500 dark:text-gray-400 mb-8">
         <Link to="/" className="hover:text-red-600 transition-colors">Home</Link>
         <ChevronRight size={14} />
@@ -48,7 +49,7 @@ export const ShopPage: React.FC = () => {
           Shop {filters.category !== 'all' && `/ ${filters.category}`}
         </span>
       </nav>
-
+      
       <div className="flex flex-col lg:flex-row gap-8">
         <ProductFilters
           categories={CATEGORIES}
