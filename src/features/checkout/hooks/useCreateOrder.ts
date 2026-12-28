@@ -3,11 +3,12 @@ import { useNavigate } from 'react-router-dom';
 import { AxiosError } from 'axios';
 import { toast } from 'react-toastify';
 import { apiClient } from '../../../api/axios';
-import { useCartStore } from '../../cart/store/useCartStore';
+import { useCart } from '../../cart/hooks/useCart';
 import type { ShippingDetails, OrderConfirmation } from '../types';
+import type { CartItem } from '../../cart/types';
 
 interface CreateOrderPayload {
-  items: ReturnType<typeof useCartStore.getState>['items'];
+  items: CartItem[],
   details: ShippingDetails;
   totalAmount: number;
 }
@@ -20,14 +21,14 @@ interface ApiErrorResponse {
 export const useCreateOrder = () => {
   const navigate = useNavigate();
   const queryClient = useQueryClient();
-  const { items, clearCart, getTotalPrice } = useCartStore();
+  const { items, clearCart, totalPrice } = useCart();
 
   return useMutation<OrderConfirmation, AxiosError<ApiErrorResponse>, ShippingDetails>({
     mutationFn: async (details: ShippingDetails) => {
       const payload: CreateOrderPayload = {
         items,
         details,
-        totalAmount: getTotalPrice(),
+        totalAmount: totalPrice,
       };
 
       const response = await apiClient.post<OrderConfirmation>('/orders', payload);
