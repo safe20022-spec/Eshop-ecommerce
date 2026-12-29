@@ -1,4 +1,3 @@
-import slide_image_1 from '../../../assets/images/headphone.avif';
 import slide_image_2 from '../../../assets/images/vr.avif';
 import slide_image_3 from '../../../assets/images/macbook.avif';
 
@@ -21,7 +20,7 @@ export const HERO_SLIDES: SlideData[] = [
     title: 'Wireless',
     bgTitle: 'HEADPHONE',
     buttonText: 'Shop By Category',
-    imgUrl: slide_image_1,
+    imgUrl: '/headphone.avif',
     category: 'headphone',
     imgWidth: 500,
     imgHeight: 500,

@@ -1,4 +1,3 @@
-import headphoneImg from '../../../assets/images/headphone.avif';
 
 export interface BannerData {
   discount: string;
@@ -17,7 +16,7 @@ export const MAIN_BANNER_DATA: BannerData = {
   discount: '30% OFF',
   title: 'FINE SMILE',
   date: '10 Jan to 28 Jan',
-  image: headphoneImg,
+  image: '/headphone.avif',
   imageWidth: 500,
   imageHeight: 500,
   productName: 'Air Solo Bass',
